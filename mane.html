@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Amdy Mane | Elite Football Equipment – Eldoret CBD</title>
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23000000'/%3E%3Cpath d='M50 10 L65 35 L85 30 L75 55 L90 80 L65 75 L50 95 L35 75 L10 80 L25 55 L15 30 L35 35 Z' fill='%2300ff88'/%3E%3Ctext x='50' y='68' font-size='28' text-anchor='middle' fill='%23000' font-weight='bold'%3E⚽%3C/text%3E%3C/svg%3E">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- GSAP for subtle scroll animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0c10;
+      color: #ededed;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, .heading-font {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    :root {
+      --accent: #00e599;
+      --accent-dark: #00b87a;
+      --dark-bg: #0a0c10;
+      --card-bg: #111317;
+      --border-light: #1e2129;
+      --text-muted: #a0a5b5;
+    }
+
+    /* Smooth scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1a1d24;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 10px;
+    }
+
+    /* Navigation */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(10, 12, 16, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0, 229, 153, 0.2);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      transition: 0.25s;
+    }
+    .logo h1 {
+      font-size: 1.8rem;
+      background: linear-gradient(135deg, #fff, var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .logo p {
+      font-size: 0.65rem;
+      color: var(--accent);
+      letter-spacing: 2px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #e0e0e0;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: 0.25s;
+    }
+    .nav-links a:hover::after, .nav-links a.active::after {
+      width: 100%;
+    }
+    .cart-icon {
+      position: relative;
+      cursor: pointer;
+      font-size: 1.4rem;
+      transition: 0.2s;
+    }
+    .cart-count {
+      position: absolute;
+      top: -10px;
+      right: -12px;
+      background: #ff4d6d;
+      color: white;
+      font-size: 0.7rem;
+      font-weight: bold;
+      border-radius: 30px;
+      padding: 0.1rem 0.45rem;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--accent);
+      color: #0a0c10;
+      border: none;
+      padding: 0.9rem 2rem;
+      font-weight: 700;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: scale(0.98);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      padding: 0.9rem 2rem;
+      font-weight: 600;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-outline:hover {
+      background: rgba(0, 229, 153, 0.1);
+    }
+
+    /* Hero Section - Professional background image */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPnWoRXIlNh2_FXaWSC0byJDV8paFZAOBkNQ&s') center center/cover no-repeat;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(10, 12, 16, 0.65);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 950px;
+      padding: 2rem;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(0, 229, 153, 0.12);
+      backdrop-filter: blur(4px);
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(0, 229, 153, 0.3);
+      color: var(--accent);
+    }
+    .hero h1 {
+      font-size: 4.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .hero h1 span {
+      color: var(--accent);
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 2.2rem;
+      flex-wrap: wrap;
+    }
+    .hero-stat {
+      background: rgba(255,255,255,0.03);
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .hero-stat i {
+      color: var(--accent);
+      margin-right: 6px;
+    }
+
+    /* Section common */
+    .section {
+      padding: 5rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.4rem;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+
+    /* Categories */
+    .categories {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin: 2rem 0;
+    }
+    .cat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 24px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      width: 240px;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+    .cat-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-6px);
+    }
+    .cat-card i {
+      font-size: 2.4rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 24px;
+      overflow: hidden;
+      transition: 0.25s;
+    }
+    .product-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-5px);
+    }
+    .product-img {
+      height: 240px;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: flex-start;
+      padding: 1rem;
+    }
+    .product-badge {
+      background: var(--accent);
+      color: #0a0c10;
+      font-weight: 800;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+    }
+    .product-info {
+      padding: 1.5rem;
+    }
+    .product-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .product-price {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 0.5rem 0;
+    }
+    .size-select {
+      background: #1a1d24;
+      border: 1px solid #2a2e38;
+      color: white;
+      padding: 0.5rem;
+      border-radius: 30px;
+      width: 100%;
+      margin: 0.7rem 0;
+    }
+    .btn-add {
+      background: var(--accent);
+      border: none;
+      width: 100%;
+      padding: 0.7rem;
+      border-radius: 40px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-add:hover {
+      background: var(--accent-dark);
+    }
+
+    /* Filter chips */
+    .filter-chips {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .chip {
+      background: #1a1d24;
+      padding: 0.5rem 1.3rem;
+      border-radius: 40px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .chip.active, .chip:hover {
+      background: var(--accent);
+      color: #0a0c10;
+    }
+
+    /* Testimonials */
+    .testimonials-section {
+      background: #0f1117;
+      padding: 5rem 2rem;
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    .testimonial-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 1.8rem;
+      border: 1px solid var(--border-light);
+    }
+    .stars {
+      color: #ffcd3c;
+      margin-top: 0.6rem;
+    }
+
+    /* Stats */
+    .stats-section {
+      background: #0a0c10;
+      padding: 3rem 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+      text-align: center;
+      border-top: 1px solid var(--border-light);
+    }
+    .stat-item h3 {
+      font-size: 2.5rem;
+      color: var(--accent);
+    }
+
+    /* Cart Sidebar */
+    .cart-sidebar {
+      position: fixed;
+      top: 0;
+      right: -450px;
+      width: 400px;
+      height: 100%;
+      background: #0e1017;
+      border-left: 2px solid var(--accent);
+      z-index: 2000;
+      transition: 0.3s ease;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .cart-sidebar.open {
+      right: 0;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #252a36;
+    }
+    .cart-item-remove {
+      color: #ff6b6b;
+      cursor: pointer;
+    }
+
+    /* WhatsApp float */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #25D366;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: white;
+      z-index: 150;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: 0.2s;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      background: #06080c;
+      padding: 2rem;
+      text-align: center;
+      border-top: 1px solid var(--border-light);
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 0.8rem;
+        padding: 1rem;
+      }
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+      .cart-sidebar {
+        width: 100%;
+        right: -100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<a href="https://wa.me/254715404194" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<nav class="navbar">
+  <div class="logo">
+    <h1>AMDY MANE</h1>
+    <p>ELITE SPORT COLLECTION • ELDORET CBD</p>
+  </div>
+  <div class="nav-links">
+    <a href="#" data-page="home" class="nav-link active">HOME</a>
+    <a href="#" data-page="shop" class="nav-link">SHOP</a>
+    <a href="#" data-page="gallery" class="nav-link">GALLERY</a>
+    <a href="#" data-page="about" class="nav-link">ABOUT</a>
+    <a href="#" data-page="contact" class="nav-link">CONTACT</a>
+    <div class="cart-icon" id="cartIcon"><i class="fas fa-shopping-bag"></i><span class="cart-count" id="cartCount">0</span></div>
+  </div>
+</nav>
+
+<main id="app-root"></main>
+
+<div id="cartSidebar" class="cart-sidebar">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <span style="font-weight:700;"><i class="fas fa-shopping-cart"></i> Your Cart</span>
+    <i class="fas fa-times" id="closeCart" style="cursor:pointer; font-size:1.2rem;"></i>
+  </div>
+  <div class="cart-items" id="cartItemsList" style="flex:1; overflow-y:auto;">Empty</div>
+  <div class="cart-total" id="cartTotal" style="font-size:1.3rem; font-weight:800;">Total: KSh 0</div>
+  <button class="btn-primary" id="checkoutMock" style="width:100%;">Order via WhatsApp</button>
+</div>
+
+<script>
+  // ---------- PRODUCT DATA (ALL IMAGES FROM /uploads FOLDER) ----------
+  // Add or remove boots here. Images are loaded from "uploads/bootX.jpg"
+  // Make sure your image files are named: boot1.jpg, boot2.jpg, boot3.jpg ... inside the "uploads" folder.
+  const bootGallery = [
+    { id: 1, name: "Nike Mercurial Vapor 16 Elite", brand: "Nike", price: 5200, image: "uploads/boot1.jpg", icon: "⚡", sizes: ["UK6","UK7","UK8","UK9","UK10","UK11"] },
+    { id: 2, name: "Nike Phantom GX 2 Elite", brand: "Nike", price: 4950, image: "uploads/boot2.jpg", icon: "🎯", sizes: ["UK6","UK7","UK8","UK9","UK10"] },
+    { id: 3, name: "adidas Predator Elite", brand: "adidas", price: 5100, image: "uploads/boot3.jpg", icon: "🦾", sizes: ["UK7","UK8","UK9","UK10","UK11"] },
+    { id: 4, name: "adidas X Crazyfast+", brand: "adidas", price: 4880, image: "uploads/boot4.jpg", icon: "💨", sizes: ["UK6","UK7","UK8","UK9","UK10"] },
+    { id: 5, name: "PUMA Ultra Ultimate", brand: "PUMA", price: 4750, image: "uploads/boot5.jpg", icon: "🐆", sizes: ["UK6","UK7","UK8","UK9","UK10","UK11"] },
+    { id: 6, name: "PUMA Future 7 Ultimate", brand: "PUMA", price: 4800, image: "uploads/boot6.jpg", icon: "🌀", sizes: ["UK7","UK8","UK9","UK10"] },
+    { id: 7, name: "New Balance Furon v7", brand: "New Balance", price: 4650, image: "uploads/boot7.jpg", icon: "⚡", sizes: ["UK6","UK7","UK8","UK9","UK10"] },
+    { id: 8, name: "Mizuno Morelia Neo III", brand: "Mizuno", price: 4900, image: "uploads/boot8.jpg", icon: "👑", sizes: ["UK7","UK8","UK9","UK10"] },
+    // Add more boots following the same pattern:
+    // { id: 9, name: "Nike Tiempo Legend Elite", brand: "Nike", price: 5300, image: "uploads/boot9.jpg", icon: "⚽", sizes: ["UK7","UK8","UK9","UK10","UK11"] }
+  ];
+
+  const testimonials = [
+    { name: "Joe Mwangi", role: "Captain, Real Eldoret", text: "The most authentic boots in town. Unmatched quality and service.", stars: 5 },
+    { name: "Glen Otieno", role: "Head Coach", text: "I equip my entire squad here. Reliable, fast, and pro-grade.", stars: 5 },
+    { name: "Dennis Kirui", role: "Winger", text: "Mercurials changed my game. Highly recommended!", stars: 5 },
+    { name: "Victor Moseti", role: "Futsal Player", text: "Premium collection and excellent customer support. 10/10.", stars: 5 }
+  ];
+
+  let cart = [];
+  let currentPage = "home";
+  let currentFilter = "All";
+
+  // Helper: update cart UI
+  function updateCartUI() {
+    const count = cart.reduce((a,i) => a + i.qty, 0);
+    document.getElementById('cartCount').innerText = count;
+    const total = cart.reduce((a,i) => a + (i.price * i.qty), 0);
+    document.getElementById('cartTotal').innerHTML = `Total: KSh ${total.toLocaleString()}`;
+    const itemsDiv = document.getElementById('cartItemsList');
+    if(cart.length === 0) itemsDiv.innerHTML = "<div style='text-align:center; padding:1rem;'>Your cart is empty.</div>";
+    else {
+      itemsDiv.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <div><strong>${item.name}</strong> (${item.size}) x${item.qty}<br><span style="font-size:0.8rem;">KSh ${(item.price * item.qty).toLocaleString()}</span></div>
+          <div><i class="fas fa-trash-alt cart-item-remove" data-index="${idx}"></i></div>
+        </div>
+      `).join('');
+      document.querySelectorAll('.cart-item-remove').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const idx = parseInt(btn.dataset.index);
+          cart.splice(idx, 1);
+          updateCartUI();
+        });
+      });
+    }
+  }
+
+  function addToCart(product, size) {
+    const existing = cart.find(p => p.id === product.id && p.size === size);
+    if(existing) existing.qty++;
+    else cart.push({ ...product, qty: 1, size: size });
+    updateCartUI();
+    // brief toast
+    const toast = document.createElement('div');
+    toast.innerText = `✓ ${product.name} (${size}) added`;
+    toast.style.position = 'fixed'; toast.style.bottom = '20px'; toast.style.left = '20px';
+    toast.style.background = '#00e599'; toast.style.color = '#0a0c10'; toast.style.padding = '10px 20px';
+    toast.style.borderRadius = '30px'; toast.style.fontWeight = 'bold'; toast.style.zIndex = '9999';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 1500);
+  }
+
+  function sendOrderToWhatsApp() {
+    if(cart.length === 0) { alert("Your cart is empty. Add some elite boots!"); return; }
+    let msg = "🛒 *AMDY MANE ORDER* 🛒\n";
+    let total = 0;
+    cart.forEach(i => {
+      msg += `⚽ ${i.name} (Size: ${i.size}) x${i.qty} = KSh ${(i.price * i.qty).toLocaleString()}\n`;
+      total += i.price * i.qty;
+    });
+    msg += `\n💰 TOTAL: KSh ${total.toLocaleString()}\n📍 Pickup: Eldoret CBD (Kenyatta St)`;
+    window.open(`https://wa.me/254715404194?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  // Render products (with size selector)
+  function renderProducts(containerId, items, showSize = true) {
+    const container = document.getElementById(containerId);
+    if(!container) return;
+    container.innerHTML = items.map(p => `
+      <div class="product-card">
+        <div class="product-img" style="background-image: url('${p.image}'); background-size: cover; background-position: center;"><span class="product-badge">${p.icon}</span></div>
+        <div class="product-info">
+          <div class="product-title">${p.name}</div>
+          <div class="product-price">KSh ${p.price.toLocaleString()}</div>
+          ${showSize ? `<select class="size-select" data-id="${p.id}">${p.sizes.map(s => `<option value="${s}">${s}</option>`).join('')}</select>` : ''}
+          <button class="btn-add add-cart-btn" data-id="${p.id}"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+        </div>
+      </div>
+    `).join('');
+    document.querySelectorAll('.add-cart-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const id = parseInt(btn.dataset.id);
+        const prod = bootGallery.find(p => p.id === id);
+        if(prod) {
+          const sizeSelect = btn.closest('.product-card')?.querySelector('.size-select');
+          const selectedSize = sizeSelect ? sizeSelect.value : "UK8";
+          addToCart(prod, selectedSize);
+        }
+      });
+    });
+  }
+
+  // Page loader (SPA)
+  function loadPage(page) {
+    currentPage = page;
+    const app = document.getElementById('app-root');
+    if(page === 'home') {
+      app.innerHTML = `
+        <section class="hero">
+          <div class="hero-content">
+            <div class="hero-badge"><i class="fas fa-crown"></i> ELDORET'S PREMIUM FOOTBALL HUB</div>
+            <h1>GEAR UP FOR <span>VICTORY</span></h1>
+            <p class="hero-sub">Authentic Nike, adidas & PUMA boots. Same-day pickup in CBD.</p>
+            <div class="hero-stats">
+              <span class="hero-stat"><i class="fas fa-check-circle"></i> 100% Authentic</span>
+              <span class="hero-stat"><i class="fas fa-bolt"></i> Fast Delivery</span>
+              <span class="hero-stat"><i class="fab fa-whatsapp"></i> 24/7 Support</span>
+            </div>
+            <div class="btn-group">
+              <button class="btn-primary" data-nav-shop>Shop Now →</button>
+              <button class="btn-outline" data-nav-gallery>View Gallery</button>
+            </div>
+          </div>
+        </section>
+        <div class="section"><h2 class="section-title">Shop by Category</h2><div class="categories"><div class="cat-card" data-cat="boots"><i class="fas fa-futbol"></i><h3>Football Boots</h3><p>KSh 4,600 - 5,500</p></div><div class="cat-card" data-cat="socks"><i class="fas fa-socks"></i><h3>Grip Socks</h3><p>KSh 750</p></div><div class="cat-card" data-cat="gloves"><i class="fas fa-baseball-ball"></i><h3>GK Gloves</h3><p>KSh 2,500+</p></div></div></div>
+        <div class="section"><h2 class="section-title">🔥 Featured Boots</h2><div class="product-grid" id="featuredGrid"></div></div>
+        <div class="testimonials-section"><h2 class="section-title">⭐ What Players Say</h2><div class="testimonials-grid">${testimonials.map(t => `<div class="testimonial-card"><p><i class="fas fa-quote-left" style="color:#00e599;"></i> ${t.text}</p><h4 style="margin-top:1rem;">${t.name}</h4><p style="font-size:0.8rem;">${t.role}</p><div class="stars">${'★'.repeat(t.stars)}</div></div>`).join('')}</div></div>
+        <div class="stats-section"><div class="stat-item"><h3>5000+</h3><p>Players Equipped</p></div><div class="stat-item"><h3>100%</h3><p>Authentic</p></div><div class="stat-item"><h3>24/7</h3><p>WhatsApp Support</p></div></div>
+      `;
+      // Show first 4 boots as featured
+      renderProducts('featuredGrid', bootGallery.slice(0,4), true);
+      document.querySelectorAll('.cat-card').forEach(card => card.addEventListener('click', () => loadPage('shop')));
+      // GSAP scroll animations
+      gsap.fromTo(".hero-content", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1, ease: "power2.out" });
+      ScrollTrigger.batch(".product-card, .cat-card, .testimonial-card", { onEnter: elements => elements.forEach(el => gsap.fromTo(el, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.05 })) });
+    }
+    else if(page === 'shop') {
+      app.innerHTML = `<div style="padding:7rem 2rem 3rem;"><h2 class="section-title">Full Collection</h2><div class="filter-chips" id="filterChips"><div class="chip active" data-filter="All">All</div><div class="chip" data-filter="Nike">Nike</div><div class="chip" data-filter="adidas">adidas</div><div class="chip" data-filter="PUMA">PUMA</div><div class="chip" data-filter="New Balance">New Balance</div><div class="chip" data-filter="Mizuno">Mizuno</div></div><div class="product-grid" id="shopGrid"></div></div>`;
+      const filterProducts = () => {
+        const filtered = currentFilter === "All" ? bootGallery : bootGallery.filter(b => b.brand === currentFilter);
+        renderProducts('shopGrid', filtered, true);
+      };
+      renderProducts('shopGrid', bootGallery, true);
+      document.querySelectorAll('.chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          currentFilter = chip.dataset.filter;
+          filterProducts();
+        });
+      });
+    }
+    else if(page === 'gallery') {
+      app.innerHTML = `<div style="padding:7rem 2rem 3rem;"><h2 class="section-title">Boot Gallery</h2><div class="product-grid" id="galleryGrid"></div><p style="text-align:center; margin-top:2rem; color:#a0a5b5;"><i class="fas fa-store"></i> All boots from our uploads folder. Add more images as boot9.jpg, boot10.jpg and extend the list above.</p></div>`;
+      renderProducts('galleryGrid', bootGallery, true);
+    }
+    else if(page === 'about') {
+      app.innerHTML = `<div style="max-width:1000px; margin:8rem auto 4rem; text-align:center;"><h2 class="section-title">About Amdy Mane</h2><p style="font-size:1.1rem; line-height:1.6;">We are a premium football equipment store based in <strong>Eldoret CBD</strong>. Founded with a passion for the beautiful game, we supply elite boots, grip socks, and goalkeeper gloves to players across Kenya. Every product is 100% authentic, sourced directly from top brands. Our mission: equip champions with the best gear.</p><br><div style="background:#111317; padding:2rem; border-radius:28px;"><i class="fas fa-map-marker-alt" style="color:#00e599; font-size:1.5rem;"></i><p><strong>📍 Kenyatta Street, Opposite Zion Mall, Eldoret</strong></p><p><i class="fab fa-whatsapp"></i> +254 715 404 194 | Mon–Sat: 9AM–7PM</p></div></div>`;
+    }
+    else if(page === 'contact') {
+      app.innerHTML = `<div style="max-width:1100px; margin:8rem auto 3rem; padding:0 1.5rem;"><h2 class="section-title">Get in Touch</h2><div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem;"><div style="background:#111317; padding:2rem; border-radius:28px;"><h3>Visit our store</h3><div style="margin:1rem 0;"><i class="fas fa-location-dot" style="color:#00e599;"></i> <strong>Eldoret CBD</strong><br>Kenyatta St, Opp Zion Mall</div><div><i class="fab fa-whatsapp" style="color:#00e599;"></i> <strong>WhatsApp:</strong> <a href="https://wa.me/254715404194" style="color:#00e599;">+254 715 404 194</a></div></div><div style="background:#111317; padding:2rem; border-radius:28px;"><h3>Send a message</h3><form id="contactForm"><input type="text" id="contactName" placeholder="Your name" style="width:100%; background:#1a1d24; border:1px solid #2a2e38; padding:0.8rem; border-radius:30px; margin-bottom:1rem; color:white;"><textarea id="contactMsg" rows="3" placeholder="Boot model / size / question..." style="width:100%; background:#1a1d24; border:1px solid #2a2e38; padding:0.8rem; border-radius:20px; color:white;"></textarea><button type="submit" class="btn-primary" style="width:100%; margin-top:1rem;">Send via WhatsApp</button></form></div></div><div style="margin-top:2rem; border-radius:28px; overflow:hidden;"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127943.28216229109!2d35.234987!3d0.514277!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1781019a2b5b3b3b%3A0x9e9b5c8f3e2a1c4!2sEldoret!5e0!3m2!1sen!2ske!4v1700000000000!5m2!1sen!2ske" width="100%" height="260" style="border:0;" allowfullscreen></iframe></div></div>`;
+      document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('contactName').value;
+        const msg = document.getElementById('contactMsg').value;
+        if(name && msg) { window.open(`https://wa.me/254715404194?text=${encodeURIComponent(`Hi, I'm ${name}: ${msg}`)}`,'_blank'); alert("✓ Message forwarded to WhatsApp."); e.target.reset(); } 
+        else alert("Please fill your name and message.");
+      });
+    }
+    // attach dynamic nav buttons
+    document.querySelectorAll('[data-nav-shop]').forEach(btn => btn.addEventListener('click', () => loadPage('shop')));
+    document.querySelectorAll('[data-nav-gallery]').forEach(btn => btn.addEventListener('click', () => loadPage('gallery')));
+    // update active nav link
+    document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+    document.querySelector(`.nav-link[data-page="${page}"]`)?.classList.add('active');
+  }
+
+  // Event listeners
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', (e) => { e.preventDefault(); loadPage(link.dataset.page); });
+  });
+  document.getElementById('cartIcon').addEventListener('click', () => document.getElementById('cartSidebar').classList.add('open'));
+  document.getElementById('closeCart').addEventListener('click', () => document.getElementById('cartSidebar').classList.remove('open'));
+  document.getElementById('checkoutMock').addEventListener('click', sendOrderToWhatsApp);
+  loadPage('home');
+  updateCartUI();
+</script>
+
+<footer>
+  <div style="display:flex; justify-content:center; gap:2rem; flex-wrap:wrap; margin-bottom:1rem;">
+    <span><i class="fas fa-check-circle"></i> 100% Authentic</span>
+    <span><i class="fas fa-bolt"></i> Same-Day Pickup</span>
+    <span><i class="fas fa-store"></i> Eldoret CBD</span>
+    <span><i class="fab fa-whatsapp"></i> +254 715 404 194</span>
+  </div>
+  <p>© 2025 Amdy Mane Sport Collection — Where Champions Gear Up | Eldoret, Kenya</p>
+</footer>
+</body>
+</html>
